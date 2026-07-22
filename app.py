@@ -17,7 +17,7 @@ if facturas_originales is not None and facturas_bancos is not None:
     
     with st.spinner("Procesando los datos de las facturas con orden de prioridad... Por favor espere."):
         try:
-            # 1. Leer archivos
+            # Leer archivos
             columnas_factura = ["NRO_RECIBO", "NUMFAC", "MONTO", "TIPOPAGO_E", "NOMFORMA_E", "NROFORMA_E"]
             excel_factura = pd.read_excel(facturas_originales, usecols=columnas_factura, header=0)
             excel_bancos = pd.read_excel(facturas_bancos, sheet_name=None)
@@ -178,7 +178,7 @@ if facturas_originales is not None and facturas_bancos is not None:
             resultado_final = facturas_ok + facturas_diferencia + facturas_no + bancos_sobrantes
             df_resultado = pd.DataFrame(resultado_final)
 
-            # 5. MOSTRAR RESULTADOS Y DESCARGA
+            # MOSTRAR RESULTADOS Y DESCARGA
             if not df_resultado.empty:
                 st.success("¡Procesamiento completado exitosamente!")
                 
